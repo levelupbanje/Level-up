@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090a0d">
+<meta name="description" content="LEVEL UP: organiza, enfoca y avanza.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+
+<title>LEVEL UP</title>
+<style>
+:root{--bg:#090a0d;--panel:#14151b;--panel2:#1a1b22;--line:#292a34;--text:#f4f3f8;--muted:#9b9ba8;--purple:#9b4dff;--green:#b9f4c7;--red:#ff6684}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#211536 0%,var(--bg) 42%);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;padding:env(safe-area-inset-top) 15px calc(88px + env(safe-area-inset-bottom));max-width:620px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 3px 18px}.brand{font-weight:900;letter-spacing:1px;font-size:25px}.brand span{color:var(--purple)}.sub{font-size:10px;color:var(--muted);letter-spacing:3px;margin-top:3px}.gear,.smallbtn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:14px;padding:10px 13px;font-size:18px}
+.greeting{display:flex;align-items:center;gap:15px;margin:8px 2px 18px}.avatar{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#342044,#17151f);border:2px solid #7440b8;font-size:30px}.hello{color:var(--muted);font-size:14px}.name{font-size:27px;font-weight:800;margin:2px 0}.hint{color:var(--muted);font-size:13px}
+.card{background:linear-gradient(145deg,#17181f,#111217);border:1px solid var(--line);border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 10px 30px #0003}.section-title{display:flex;align-items:center;justify-content:space-between;margin:23px 3px 10px;font-size:18px;font-weight:750}.section-title small{color:var(--muted);font-weight:500;font-size:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{min-height:112px}.metric .label{font-size:12px;color:var(--muted)}.metric strong{display:block;font-size:24px;margin:7px 0 3px}.metric em{font-size:11px;color:var(--green);font-style:normal}
+.productivity{display:flex;align-items:center;gap:18px}.ring{width:116px;height:116px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) 0 74%,#343640 74% 100%);position:relative}.ring:before{content:"";position:absolute;inset:9px;background:#15161c;border-radius:50%}.ring div{z-index:1;text-align:center}.ring b{font-size:25px}.ring small{display:block;color:var(--muted);font-size:10px}.progressline{height:8px;background:#30313a;border-radius:20px;overflow:hidden;margin-top:10px}.progressline span{display:block;height:100%;width:0;background:linear-gradient(90deg,#7535d2,var(--purple));border-radius:20px;transition:.25s}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.muted{color:var(--muted);font-size:12px}.task{display:flex;align-items:center;gap:11px;padding:12px 2px;border-bottom:1px solid #282932}.task:last-child{border:0}.task input{accent-color:var(--purple);width:19px;height:19px}.task.done .taskname{text-decoration:line-through;color:#777}.taskname{flex:1;font-size:14px}.pill{font-size:10px;padding:5px 9px;border-radius:30px;background:#302044;color:#d8b9ff}.btn{border:0;background:var(--purple);color:white;font-weight:700;border-radius:13px;padding:11px 14px}.btn.secondary{background:#24212c;border:1px solid #3a3049}.btn.ghost{background:transparent;color:#c69cff;padding:6px}
+.quote{padding:22px;background:linear-gradient(100deg,#1b1722,#14151b);font-size:19px;font-weight:700;line-height:1.35}.quote span{color:#c38aff}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.quick button{min-height:83px;background:var(--panel);border:1px solid var(--line);border-radius:17px;color:var(--text);font-size:12px}.quick b{display:block;font-size:23px;margin-bottom:5px;color:#bd83ff}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.calendar span{font-size:10px;color:var(--muted);padding:7px 0}.day{border-radius:9px;background:#20212a;color:#ddd;padding:8px 0;font-size:11px}.day.active{background:#4b2870;color:white}.day.good{box-shadow:inset 0 -3px #9c68d6}
+input[type=text],input[type=number],select{background:#0d0e13;border:1px solid var(--line);color:var(--text);padding:11px;border-radius:12px;min-width:0}
+.addrow{display:flex;gap:8px;margin-top:10px}.addrow input{flex:1}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(620px,100%);display:grid;grid-template-columns:repeat(4,1fr);background:#0c0d12ed;border-top:1px solid var(--line);padding:10px 8px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(15px);z-index:3}nav button{background:none;border:0;color:var(--muted);font-size:11px;padding:5px}nav button b{display:block;font-size:20px;margin-bottom:3px}nav button.active{color:#bd83ff}
+.view{display:none}.view.active{display:block}.screen-note{font-size:11px;color:var(--muted);line-height:1.45;margin-top:9px}
+@media(min-width:500px){body{padding-left:22px;padding-right:22px}.ring{width:130px;height:130px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">♛ LEVEL <span>UP</span></div><div class="sub">ORGANIZA · ENFOCA · AVANZA</div></div><button class="gear" onclick="alert('Configuración: próximamente')">⚙</button></header>
+<main>
+<section class="view active" id="inicio">
+<div class="greeting"><div class="avatar">◉</div><div><div class="hello" id="greet">Buen día,</div><div class="name">Tu progreso.</div><div class="hint">Un paso a la vez. 💜</div></div></div>
+<div class="card productivity"><div class="ring" id="ring"><div><b id="percent">0%</b><small>PRODUCTIVIDAD</small></div></div><div style="flex:1"><div class="muted">Tu día, en resumen</div><div style="font-size:22px;font-weight:800;margin-top:7px" id="doneCount">0 / 3 tareas</div><div class="progressline"><span id="bar"></span></div><div class="muted" style="margin-top:8px">Completá tareas para avanzar.</div></div></div>
+<div class="stats">
+<div class="card metric"><div class="label">⏱ Tiempo de pantalla</div><strong><span id="screenHours">3</span> h <span id="screenMins">15</span> min</strong><em>Registro manual</em></div>
+<div class="card metric"><div class="label">🌙 Rutina activa</div><strong id="routineLabel">Mañana</strong><button class="btn secondary" onclick="toggleRoutine()">Cambiar rutina</button></div>
+<div class="card metric"><div class="label">🏆 Mejor racha</div><strong id="streak">0 días</strong><em>Tu récord personal</em></div>
+<div class="card metric"><div class="label">📅 Día de hoy</div><strong id="todayLabel">—</strong><em>Un nuevo comienzo</em></div>
+</div>
+<div class="section-title">Tu actividad <small>Esta semana</small></div>
+<div class="card"><div class="calendar" id="calendar"></div><div class="screen-note">Los días marcados muestran actividad registrada en esta demo.</div></div>
+<div class="section-title">Tiempo por aplicación <small>Editar</small></div>
+<div class="card" id="apps">
+<div class="row"><span>Instagram</span><b>1 h 20 min</b></div><div class="progressline"><span style="width:55%"></span></div>
+<div class="row" style="margin-top:13px"><span>YouTube</span><b>55 min</b></div><div class="progressline"><span style="width:38%"></span></div>
+<div class="row" style="margin-top:13px"><span>Juegos</span><b>40 min</b></div><div class="progressline"><span style="width:28%"></span></div>
+<p class="screen-note">Los datos de uso son ejemplos: una página web no puede leer automáticamente el informe de uso de Android.</p>
+</div>
+<div class="section-title">Frase del día</div><div class="card quote">“Disciplina hoy,<br><span>libertad mañana.</span>”</div>
+</section>
+<section class="view" id="tareas">
+<div class="section-title">Mis tareas <small id="taskSummary">0 completadas</small></div>
+<div class="card"><div id="taskList"></div><div class="addrow"><input id="newTask" type="text" placeholder="Agregar una tarea…"><button class="btn" onclick="addTask()">+</button></div></div>
+</section>
+<section class="view" id="habitos">
+<div class="section-title">Hábitos <small>Constancia > perfección</small></div>
+<div class="card"><div id="habitList"></div><div class="addrow"><input id="newHabit" type="text" placeholder="Nuevo hábito…"><button class="btn" onclick="addHabit()">+</button></div></div>
+<div class="section-title">Tiempo de pantalla</div><div class="card"><p class="muted">Anotá tu tiempo total de hoy (horas y minutos).</p><div class="addrow"><input id="hoursInput" type="number" min="0" max="24" placeholder="Horas"><input id="minsInput" type="number" min="0" max="59" placeholder="Min"><button class="btn" onclick="saveScreen()">Guardar</button></div></div>
+</section>
+<section class="view" id="estadisticas"><div class="section-title">Estadísticas</div><div class="card"><div class="muted">Productividad de hoy</div><strong style="font-size:38px" id="statPercent">0%</strong><div class="progressline"><span id="statBar"></span></div><p class="screen-note">Tu progreso se calcula según las tareas que marques como completadas.</p></div><div class="card"><div class="muted">Consejo</div><b>Elegí una tarea importante y empezá por 10 minutos.</b></div></section>
+</main>
+<nav><button class="active" data-view="inicio" onclick="showView('inicio',this)"><b>⌂</b>Inicio</button><button data-view="tareas" onclick="showView('tareas',this)"><b>✓</b>Tareas</button><button data-view="habitos" onclick="showView('habitos',this)"><b>◷</b>Hábitos</button><button data-view="estadisticas" onclick="showView('estadisticas',this)"><b>▥</b>Stats</button></nav>
+<script>
+const defaults={tasks:[{name:'Ordenar mi día',done:false},{name:'Estudiar 30 minutos',done:false},{name:'Moverme / entrenar',done:false}],habits:[{name:'Tomar agua',done:false},{name:'Leer 10 minutos',done:false},{name:'Preparar el día siguiente',done:false}],hours:3,mins:15,routine:'Mañana',streak:0};
+let data;try{data=JSON.parse(localStorage.getItem('levelup-data'))||defaults}catch(e){data=defaults}
+function save(){localStorage.setItem('levelup-data',JSON.stringify(data));render()}
+function showView(id,el){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));el.classList.add('active')}
+function progress(){let n=data.tasks.filter(t=>t.done).length;return data.tasks.length?Math.round(n/data.tasks.length*100):0}
+function render(){let p=progress(),n=data.tasks.filter(t=>t.done).length;document.getElementById('percent').textContent=p+'%';document.getElementById('ring').style.background=`conic-gradient(var(--green) 0 ${p}%,#343640 ${p}% 100%)`;document.getElementById('bar').style.width=p+'%';document.getElementById('doneCount').textContent=n+' / '+data.tasks.length+' tareas';document.getElementById('screenHours').textContent=data.hours;document.getElementById('screenMins').textContent=data.mins;document.getElementById('routineLabel').textContent=data.routine;document.getElementById('streak').textContent=data.streak+' días';document.getElementById('statPercent').textContent=p+'%';document.getElementById('statBar').style.width=p+'%';document.getElementById('taskSummary').textContent=n+' completadas';
+document.getElementById('taskList').innerHTML=data.tasks.map((t,i)=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${i})"><span class="taskname">${escapeHtml(t.name)}</span><button class="btn ghost" onclick="removeTask(${i})">×</button></div>`).join('');
+document.getElementById('habitList').innerHTML=data.habits.map((h,i)=>`<div class="task ${h.done?'done':''}"><input type="checkbox" ${h.done?'checked':''} onchange="toggleHabit(${i})"><span class="taskname">${escapeHtml(h.name)}</span><button class="btn ghost" onclick="removeHabit(${i})">×</button></div>`).join('');
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toggleTask(i){data.tasks[i].done=!data.tasks[i].done;save()}function toggleHabit(i){data.habits[i].done=!data.habits[i].done;save()}
+function addTask(){let x=document.getElementById('newTask'),v=x.value.trim();if(v){data.tasks.push({name:v,done:false});x.value='';save()}}
+function addHabit(){let x=document.getElementById('newHabit'),v=x.value.trim();if(v){data.habits.push({name:v,done:false});x.value='';save()}}
+function removeTask(i){data.tasks.splice(i,1);save()}function removeHabit(i){data.habits.splice(i,1);save()}
+function toggleRoutine(){data.routine=data.routine==='Mañana'?'Noche':'Mañana';save()}
+function saveScreen(){data.hours=Math.max(0,Math.min(24,Number(document.getElementById('hoursInput').value)||0));data.mins=Math.max(0,Math.min(59,Number(document.getElementById('minsInput').value)||0));save()}
+function drawCalendar(){let el=document.getElementById('calendar'),names=['L','M','X','J','V','S','D'];el.innerHTML=names.map(x=>`<span>${x}</span>`).join('');for(let i=1;i<=28;i++){let d=document.createElement('div');d.className='day'+(i%4===0?' good':'')+(i===new Date().getDate()?' active':'');d.textContent=i;el.appendChild(d)}}
+let hr=new Date().getHours();document.getElementById('greet').textContent=hr<12?'Buen día,':hr<20?'Buenas tardes,':'Buenas noches,';document.getElementById('todayLabel').textContent=new Date().toLocaleDateString('es-AR',{day:'numeric',month:'short'});drawCalendar();render();
+// Instala los recursos para que LEVEL UP pueda abrirse sin conexión.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => {
+      console.warn('No se pudo activar el modo sin conexión:', err);
+    });
+  });
+}
+</script>
+</body></html>

@@ -1,0 +1,14 @@
+LEVEL UP — versión PWA
+
+Esta carpeta contiene la app lista para publicar como sitio HTTPS e instalarla en Android.
+
+Archivos:
+- index.html: la app.
+- manifest.webmanifest: nombre, icono y configuración de instalación.
+- sw.js: caché para abrir la app sin conexión.
+- icon.svg: icono.
+
+IMPORTANTE:
+Los datos de tareas y hábitos se guardan en el almacenamiento local del navegador (localStorage).
+No se sincronizan entre dispositivos. Si borrás los datos del navegador, podés perderlos.
+Para instalarla como app PWA, primero hay que publicarla en un hosting HTTPS (por ejemplo GitHub Pages).
